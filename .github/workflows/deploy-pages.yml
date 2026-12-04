@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Sync GitHub Pages
 
 on:
   push:
@@ -6,41 +6,30 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
+  contents: write
 
 jobs:
   deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Setup GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Build Static Site
+      - name: Build and Push Static Site to gh-pages
         run: |
           mkdir -p _site
           cp -r Haven_Hotel_Complete_Project/public/* _site/
-          mkdir -p _site/admin
-          cp -r Haven_Hotel_Complete_Project/admin/* _site/admin/
-          cp Haven_Hotel_Complete_Project/public/admin.html _site/admin.html || true
+          cp Haven_Hotel_Complete_Project/admin/index.html _site/admin.html
+          cp Haven_Hotel_Complete_Project/admin/admin.css _site/admin.css
+          cp Haven_Hotel_Complete_Project/admin/admin.js _site/admin.js
+          sed -i 's|href="/admin/admin.css"|href="admin.css"|g; s|src="/admin/admin.js"|src="admin.js"|g; s|href="/admin"|href="admin.html"|g; s|href="/"|href="index.html"|g' _site/admin.html
           touch _site/.nojekyll
 
-      - name: Upload Pages Artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: '_site'
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          cd _site
+          git init
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -b gh-pages
+          git add -A
+          git commit -m "chore: deploy static site from main"
+          git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages

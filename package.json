@@ -1,0 +1,27 @@
+{
+  "name": "webdev-3-capstone",
+  "version": "1.0.0",
+  "description": "Haven Hotel Management System - WebDev 3 Capstone Project",
+  "main": "Haven_Hotel_Complete_Project/server.js",
+  "scripts": {
+    "start": "node Haven_Hotel_Complete_Project/server.js",
+    "dev": "node --watch Haven_Hotel_Complete_Project/server.js",
+    "test": "node Haven_Hotel_Complete_Project/test/run.js",
+    "seed": "node Haven_Hotel_Complete_Project/database/seed.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HimanshiRawal/webdev-3-Capstone.git"
+  },
+  "keywords": [
+    "hotel-management",
+    "nodejs",
+    "express",
+    "mongodb",
+    "mongoose",
+    "capstone",
+    "webdev"
+  ],
+  "author": "Himanshi Rawal",
+  "license": "ISC"
+}
